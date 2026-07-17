@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --zoom: 1;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cream text-ink font-body;
+  font-size: calc(1rem * var(--zoom));
+}
+
+h1, h2, h3, h4 {
+  @apply font-display text-teal-dark;
+}
+
+/* Visible keyboard focus ring everywhere, important for accessibility */
+:focus-visible {
+  outline: 3px solid #E3A857;
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.tap-target {
+  min-height: 56px;
+  min-width: 56px;
+}
